@@ -3,20 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>生命意义哲学 · 知识地图</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<title>六面镜 · 生命意义哲学地图</title>
 <style>
   :root{
-    --paper:#F4F0E6; --paper-2:#EAE3D3; --card:#FBF8F1;
+    --paper:#F4F0E6; --paper-2:#EAE3D3; --card:#FBF8F1; --card-2:#FFFFFF;
     --ink:#14201E; --ink-soft:#24322F;
     --text:#2A2A26; --text-soft:#5F5C52; --faint:#8B8577;
-    --line:#DBD2BF;
+    --line:#DBD2BF; --line-strong:#C9BEA4;
     --c-root:#A8894E; --c-nihil:#7A7A76; --c-exist:#C1743F;
     --c-absurd:#B04A34; --c-pess:#4E6670; --c-analytic:#3C7862; --c-relig:#75669B;
     --serif:'Noto Serif SC','Songti SC','STSong','SimSun',Georgia,serif;
     --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:ui-monospace,'SFMono-Regular',Consolas,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -199,11 +197,101 @@
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ============ 人生剧本模拟器（新入口） ============ */
+  .quiz-app{max-width:800px;margin:0 auto;padding:64px 28px 24px}
+  .quiz-app h1{font-family:var(--serif);font-weight:900;font-size:clamp(26px,4.4vw,38px);
+    line-height:1.25;margin:14px 0 10px;letter-spacing:.005em;text-wrap:balance;color:var(--text)}
+  .quiz-app p.lede{color:var(--text-soft);max-width:62ch;font-size:15px}
+  .quiz-app p.lede b{color:var(--text)}
+  .quiz-app section{margin:40px 0 0;scroll-margin-top:20px}
+  .quiz-app .sec-head{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;
+    border-bottom:2px solid var(--ink);margin-bottom:18px}
+  .quiz-app .sec-head .num{font-family:var(--serif);font-weight:900;font-size:22px;color:var(--c-root);line-height:.8}
+  .quiz-app .sec-head h2{font-family:var(--serif);font-weight:700;font-size:17px}
+  .quiz-app a{color:var(--c-root)}
+
+  .stepper-head{margin-bottom:16px}
+  .progress{height:5px;background:var(--paper-2);border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;width:0%;background:var(--c-root);border-radius:3px;transition:width .25s ease}
+  .stepinfo{display:flex;justify-content:space-between;align-items:baseline;margin-top:9px;
+    font-size:12px;color:var(--faint)}
+  .stepinfo .stepsection{font-family:var(--serif);font-weight:700;color:var(--text);font-size:13.5px}
+  .stepinfo .stepcount{font-family:var(--mono)}
+
+  #questions{position:relative}
+  .quiz-q{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+  .quiz-q.active{display:block}
+  .quiz-q .qtext{font-size:16px;font-weight:600;margin:0 0 14px;line-height:1.55}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{display:block}
+  .opt input{position:absolute;opacity:0;pointer-events:none}
+  .opt label{display:block;padding:12px 15px;border:1px solid var(--line);border-radius:9px;
+    font-size:14px;color:var(--text-soft);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+  .opt input:checked + label{border-color:var(--c-root);background:var(--paper-2);color:var(--text);font-weight:600}
+  .opt label:hover{border-color:var(--line-strong)}
+  .opt input:focus-visible + label{outline:2px solid var(--c-root);outline-offset:2px}
+
+  .stepnav{display:flex;gap:10px;margin-top:16px}
+  .navbtn{flex:1;padding:13px 16px;border-radius:10px;font-size:14px;font-family:var(--sans);
+    font-weight:600;cursor:pointer;border:1px solid var(--line-strong);background:var(--card-2);color:var(--text)}
+  .navbtn:disabled{opacity:.4;cursor:not-allowed}
+  .navbtn.primary{background:var(--ink);color:#EDE7D8;border-color:var(--ink)}
+  .navbtn.primary:disabled{background:var(--paper-2);color:var(--faint);border-color:var(--line)}
+  .navbtn:not(:disabled):hover{border-color:var(--c-root)}
+  .navbtn:focus-visible{outline:2px solid var(--c-root);outline-offset:2px}
+  .hotline-note{margin-top:14px;font-size:12px;color:var(--faint);text-align:center}
+  .hotline-note b{color:var(--text-soft);font-family:var(--mono)}
+
+  #results{display:none}
+  #results.show{display:block}
+  .resultcard{background:var(--ink);color:#EDE7D8;border-radius:14px;padding:26px 28px;position:relative;overflow:hidden}
+  .resultcard::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(700px 260px at 85% -10%,rgba(193,116,63,.14),transparent 60%);pointer-events:none}
+  .resultcard .lab{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#B9A98A;font-weight:600;position:relative}
+  .resultcard .near{font-family:var(--serif);font-size:20px;margin-top:10px;position:relative}
+  .resultcard .near b{color:#E7C98A}
+  .resultcard .far{font-size:14px;color:#CFC7B4;margin-top:6px;position:relative}
+  .resultcard .far b{font-size:16px;color:#E3937C;font-family:var(--serif)}
+  .resultcard a{text-decoration:underline;text-decoration-color:rgba(237,231,216,.35);text-underline-offset:3px}
+  .resultcard a:hover{text-decoration-color:currentColor}
+
+  .disclaimer{margin-top:14px;font-size:12.5px;color:var(--text-soft);line-height:1.7;max-width:60ch}
+  .disclaimer b{color:var(--text);font-family:var(--mono)}
+
+  button.toggle{margin-top:14px;background:none;border:1px solid var(--line-strong);color:var(--text);
+    font-size:13px;padding:8px 16px;border-radius:20px;cursor:pointer;font-family:var(--sans)}
+  button.toggle:hover{background:var(--paper-2)}
+  button.toggle:focus-visible{outline:2px solid var(--c-root);outline-offset:2px}
+
+  #detail{display:none;margin-top:16px}
+  #detail.show{display:block}
+  .axisrow{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+  .axisrow .aname{font-family:var(--serif);font-weight:700;font-size:13.5px;margin-bottom:8px}
+  .axisbar{position:relative;height:8px;background:var(--paper-2);border-radius:4px;margin:8px 0}
+  .axisbar .fill{position:absolute;top:0;bottom:0;width:2px;background:var(--c-root);border-radius:2px}
+  .axisbar .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line-strong)}
+  .axislabels{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint)}
+  .axisval{font-family:var(--mono);font-size:12px;color:var(--text-soft);margin-top:4px}
+
+  .blindspot{margin-top:14px;background:#FBEDE6;border:1px solid #EBCBBB;border-radius:10px;
+    padding:12px 16px;font-size:13.2px;color:#7C3A28}
+  .blindspot b{font-family:var(--serif)}
+  .srclink{margin-top:10px;font-size:12.5px}
+  .srclink a{color:var(--c-root);font-weight:600}
+
+  .gotomap{display:inline-flex;align-items:center;gap:6px;margin-top:24px;font-size:13.5px;
+    color:var(--text-soft);text-decoration:none;border-bottom:1px dashed var(--line-strong);padding-bottom:2px}
+  .gotomap:hover{color:var(--text);border-color:var(--text-soft)}
+
+  @media(max-width:640px){
+    .quiz-app{padding:44px 20px 10px}
+  }
 </style>
 </head>
 <body>
 
-<header class="hero">
+<header class="hero" id="map-top">
   <div class="hero-inner">
     <div class="eyebrow">生命意义哲学 · 全景知识地图</div>
     <h1>在沉默的宇宙里<br>追问意义</h1>
@@ -216,6 +304,224 @@
     <p class="stamp">内容为稳定的哲学史知识，无需实时检索。文中区分「较确定的事实」与需要你自己判断的部分；不确定处（多为中译版本）已明确标注。区域颜色沿用全景地图，方便对照。</p>
   </div>
 </header>
+
+<div class="quiz-app">
+  <section>
+    <div class="sec-head"><h2>小测试</h2></div>
+
+    <div class="stepper-head">
+      <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="stepinfo"><span class="stepcount" id="stepCount"></span></div>
+    </div>
+
+    <div id="questions">
+    <div class="quiz-q" data-qid="g1">
+      <div class="qtext" id="qt-g1">你正在纠结一个重要选择(比如要不要跳槽)，问了三个信任的朋友，得到三种完全不同的建议。放下电话的这一刻，你心里更倾向于——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-g1">
+        <div class="opt"><input type="radio" name="g1" id="g1a" value='{"ground":-3}'><label for="g1a">这几个建议里一定有"更对"的那个，我要接着找信息，直到确认它</label></div>
+        <div class="opt"><input type="radio" name="g1" id="g1b" value='{"ground":-1}'><label for="g1b">大概率有更好的答案，但我可能没那闲工夫全找出来</label></div>
+        <div class="opt"><input type="radio" name="g1" id="g1c" value='{"ground":1}'><label for="g1c">大概没有标准答案，但我还是想再问问看</label></div>
+        <div class="opt"><input type="radio" name="g1" id="g1d" value='{"ground":3}'><label for="g1d">没有唯一正确答案，干脆现在就按自己最想要的定</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="s1">
+      <div class="qtext" id="qt-s1">就是此刻，深夜，那句"这一切到底图什么"刚冒出来，还悬着没散。你此刻更想——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-s1">
+        <div class="opt"><input type="radio" name="s1" id="s1a" value='{"stance":-3}'><label for="s1a">不动，就让它悬着，想看看它把我带到哪</label></div>
+        <div class="opt"><input type="radio" name="s1" id="s1b" value='{"stance":-1}'><label for="s1b">稍微陪它一会儿，但不会太久</label></div>
+        <div class="opt"><input type="radio" name="s1" id="s1c" value='{"stance":1}'><label for="s1c">有点想岔开，但会先扛一下</label></div>
+        <div class="opt"><input type="radio" name="s1" id="s1d" value='{"stance":3}'><label for="s1d">马上找点事把它岔开(刷手机/找人聊)，不想停在这</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="v1">
+      <div class="qtext" id="qt-v1">最近一次深夜睡不着、脑子停不下来的时候，诚实地问自己"活到现在这一路，整体上愿意再走一遍吗"——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-v1">
+        <div class="opt"><input type="radio" name="v1" id="v1a" value='{"value":-3}'><label for="v1a">愿意，连那些难的部分也算在内，整体我认</label></div>
+        <div class="opt"><input type="radio" name="v1" id="v1b" value='{"value":-1}'><label for="v1b">大体愿意，虽然有几段真的不想再来</label></div>
+        <div class="opt"><input type="radio" name="v1" id="v1c" value='{"value":1}'><label for="v1c">有点不愿意，好的部分撑不太起那些消耗</label></div>
+        <div class="opt"><input type="radio" name="v1" id="v1d" value='{"value":3}'><label for="v1d">不太愿意，回头看付出的比拿到的多</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="ap1">
+      <div class="qtext" id="qt-ap1">你正处于人生一个说不清"图什么"的阶段。这周末你终于空出一下午，专门想把这件事想清楚，你会更倾向于——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-ap1">
+        <div class="opt"><input type="radio" name="ap1" id="ap1a" value='{"approach":-3}'><label for="ap1a">翻出一本贴近你处境的小说/电影，或者坐着回忆自己类似的经历</label></div>
+        <div class="opt"><input type="radio" name="ap1" id="ap1b" value='{"approach":-1}'><label for="ap1b">大概率先看点故事找感觉，但也会顺手查查资料</label></div>
+        <div class="opt"><input type="radio" name="ap1" id="ap1c" value='{"approach":1}'><label for="ap1c">大概率先列提纲、查资料，但也会想起一些自己的经历</label></div>
+        <div class="opt"><input type="radio" name="ap1" id="ap1d" value='{"approach":3}'><label for="ap1d">找相关的书或者跟人认真讨论，一步步拆开问题、找逻辑漏洞</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="g2">
+      <div class="qtext" id="qt-g2">回头看你人生里一次"当时觉得非这样不可"的重大决定，现在你更倾向于觉得——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-g2">
+        <div class="opt"><input type="radio" name="g2" id="g2a" value='{"ground":-3}'><label for="g2a">当时那些理由现在看依然站得住，不是我在给自己找借口</label></div>
+        <div class="opt"><input type="radio" name="g2" id="g2b" value='{"ground":-1}'><label for="g2b">大部分理由还立得住，但也有一点点是在给自己找台阶</label></div>
+        <div class="opt"><input type="radio" name="g2" id="g2c" value='{"ground":1}'><label for="g2c">说实话有一部分是我事后才想通、说服自己的</label></div>
+        <div class="opt"><input type="radio" name="g2" id="g2d" value='{"ground":3}'><label for="g2d">那些"必须这样"的理由，很大程度是我事后为了让自己心安而找的</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="s2">
+      <div class="qtext" id="qt-s2">现在，此刻，你又想起那段不欢而散、没能得到解释的关系或合作。你更想——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-s2">
+        <div class="opt"><input type="radio" name="s2" id="s2a" value='{"stance":-3}'><label for="s2a">承认这个问题可能永远没有答案，就带着它继续往前走</label></div>
+        <div class="opt"><input type="radio" name="s2" id="s2b" value='{"stance":-1}'><label for="s2b">大概率还是会放着，但偶尔会忍不住琢磨</label></div>
+        <div class="opt"><input type="radio" name="s2" id="s2c" value='{"stance":1}'><label for="s2c">大概率想给自己一个说法，但明知不一定是真相</label></div>
+        <div class="opt"><input type="radio" name="s2" id="s2d" value='{"stance":3}'><label for="s2d">现在就给自己找一个能说服自己的解释，然后翻篇</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="v2">
+      <div class="qtext" id="qt-v2">回想你经历过的最苦的一段时间，和你经历过的最好的时刻，两相权衡——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-v2">
+        <div class="opt"><input type="radio" name="v2" id="v2a" value='{"value":3}'><label for="v2a">说实话，那段苦盖过了后来所有的好</label></div>
+        <div class="opt"><input type="radio" name="v2" id="v2b" value='{"value":1}'><label for="v2b">苦的部分略占上风</label></div>
+        <div class="opt"><input type="radio" name="v2" id="v2c" value='{"value":-1}'><label for="v2c">好的部分略占上风</label></div>
+        <div class="opt"><input type="radio" name="v2" id="v2d" value='{"value":-3}'><label for="v2d">好的部分明显更重，那段苦不能抵消它们</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="ap3">
+      <div class="qtext" id="qt-ap3">想起自己真正想通一件人生大事的那一次，回头看，让你想通的更多是——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-ap3">
+        <div class="opt"><input type="radio" name="ap3" id="ap3a" value='{"approach":3}'><label for="ap3a">想清楚了背后的逻辑和道理，经历只是引子</label></div>
+        <div class="opt"><input type="radio" name="ap3" id="ap3b" value='{"approach":1}'><label for="ap3b">主要是想清楚了逻辑，但也少不了亲身经历的铺垫</label></div>
+        <div class="opt"><input type="radio" name="ap3" id="ap3c" value='{"approach":-1}'><label for="ap3c">经历占大头，但中间有人一句话点醒过我</label></div>
+        <div class="opt"><input type="radio" name="ap3" id="ap3d" value='{"approach":-3}'><label for="ap3d">就是那段经历和当时的感受，不是什么道理</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="g3">
+      <div class="qtext" id="qt-g3">对"好人有好报，恶人有恶报"这种说法，就现在，你更倾向于——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-g3">
+        <div class="opt"><input type="radio" name="g3" id="g3a" value='{"ground":3}'><label for="g3a">不太认同，好坏的结果很多时候就是运气</label></div>
+        <div class="opt"><input type="radio" name="g3" id="g3b" value='{"ground":1}'><label for="g3b">有点怀疑，但心里还是有点希望这是真的</label></div>
+        <div class="opt"><input type="radio" name="g3" id="g3c" value='{"ground":-1}'><label for="g3c">大体认同，但没法完全说服自己</label></div>
+        <div class="opt"><input type="radio" name="g3" id="g3d" value='{"ground":-3}'><label for="g3d">认同，哪怕看不到兑现的那天，这种公道最终存在</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="s3">
+      <div class="qtext" id="qt-s3">朋友跟你抱怨"干嘛都没意思"，就在这一刻，你的第一反应更可能是——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-s3">
+        <div class="opt"><input type="radio" name="s3" id="s3a" value='{"stance":3}'><label for="s3a">讲个笑话或者拉他出去做点别的，转移一下</label></div>
+        <div class="opt"><input type="radio" name="s3" id="s3b" value='{"stance":1}'><label for="s3b">大概率会想办法转移话题，但也会先问问他怎么了</label></div>
+        <div class="opt"><input type="radio" name="s3" id="s3c" value='{"stance":-1}'><label for="s3c">大概率先听他说完，但心里也在想怎么让他开心点</label></div>
+        <div class="opt"><input type="radio" name="s3" id="s3d" value='{"stance":-3}'><label for="s3d">陪他坐在那种情绪里，不急着开导</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="v3">
+      <div class="qtext" id="qt-v3">如果你要带一个还没出生的孩子来到这个世界，就现在认真想这件事，这个决定本身让你感觉——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-v3">
+        <div class="opt"><input type="radio" name="v3" id="v3a" value='{"value":-3}'><label for="v3a">是在给 ta 一份礼物，整体是好事，我很确定</label></div>
+        <div class="opt"><input type="radio" name="v3" id="v3b" value='{"value":-1}'><label for="v3b">大体觉得是好事，但偶尔会犹豫</label></div>
+        <div class="opt"><input type="radio" name="v3" id="v3c" value='{"value":1}'><label for="v3c">大体有点不安，但也说不上完全反对</label></div>
+        <div class="opt"><input type="radio" name="v3" id="v3d" value='{"value":3}'><label for="v3d">心里明显不安，这更像是没经过 ta 同意就让 ta 承受风险</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="ap4">
+      <div class="qtext" id="qt-ap4">你在犹豫要不要做一件大事，身边人来劝你。此刻，什么更可能真正说动你——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-ap4">
+        <div class="opt"><input type="radio" name="ap4" id="ap4a" value='{"approach":-3}'><label for="ap4a">一个和你处境相似的人，把 ta 的亲身经历讲给你听</label></div>
+        <div class="opt"><input type="radio" name="ap4" id="ap4b" value='{"approach":-1}'><label for="ap4b">更想听经历，但心里也想看点数据撑一下</label></div>
+        <div class="opt"><input type="radio" name="ap4" id="ap4c" value='{"approach":1}'><label for="ap4c">更想看分析，但一个真实的例子会加分不少</label></div>
+        <div class="opt"><input type="radio" name="ap4" id="ap4d" value='{"approach":3}'><label for="ap4d">一份把利弊、风险、概率都摆清楚的分析</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="g4">
+      <div class="qtext" id="qt-g4">你亲眼看到有人当众羞辱一个毫无还手之力的人。假设在场所有人——真的所有人——都觉得这没什么、甚至觉得活该。你心里那句"这就是不对的"——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-g4">
+        <div class="opt"><input type="radio" name="g4" id="g4a" value='{"ground":-3}'><label for="g4a">依然成立，哪怕全世界都说没事，错就是错</label></div>
+        <div class="opt"><input type="radio" name="g4" id="g4b" value='{"ground":-1}'><label for="g4b">基本还在，但会有一丝"是不是我太较真"的动摇</label></div>
+        <div class="opt"><input type="radio" name="g4" id="g4c" value='{"ground":1}'><label for="g4c">会明显动摇，也许只是我这套标准和大家不同</label></div>
+        <div class="opt"><input type="radio" name="g4" id="g4d" value='{"ground":3}'><label for="g4d">大概就收回了，对错本来就看多数人怎么认</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="s5">
+      <div class="qtext" id="qt-s5">一件很难接受的事发生后(比如至亲离世)，有人给你一套能让你"心里好受些"的说法(某种信仰或解释)。就在那一刻，你更可能——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-s5">
+        <div class="opt"><input type="radio" name="s5" id="s5a" value='{"stance":3}'><label for="s5a">愿意接受，能让自己安定下来最重要</label></div>
+        <div class="opt"><input type="radio" name="s5" id="s5b" value='{"stance":1}'><label for="s5b">大概率会想接受，但会留一点点怀疑</label></div>
+        <div class="opt"><input type="radio" name="s5" id="s5c" value='{"stance":-1}'><label for="s5c">大概率还是宁愿难受着，但也不排斥听听看</label></div>
+        <div class="opt"><input type="radio" name="s5" id="s5d" value='{"stance":-3}'><label for="s5d">宁愿让它就那么难受着，也不想用一个自己没真信的说法把它盖过去</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="v4">
+      <div class="qtext" id="qt-v4">一个平平无奇的周末，没发生什么特别的事。这一刻回想这一天，你更常有的感觉是——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-v4">
+        <div class="opt"><input type="radio" name="v4" id="v4a" value='{"value":3}'><label for="v4a">又这么过掉一天，说不上有什么意思</label></div>
+        <div class="opt"><input type="radio" name="v4" id="v4b" value='{"value":1}'><label for="v4b">说不上有意思，但也没什么不好</label></div>
+        <div class="opt"><input type="radio" name="v4" id="v4c" value='{"value":-1}'><label for="v4c">谈不上多有意思，但能安稳过一天也算好事</label></div>
+        <div class="opt"><input type="radio" name="v4" id="v4d" value='{"value":-3}'><label for="v4d">就算平淡，能安安稳稳过一天也挺好</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="ap5">
+      <div class="qtext" id="qt-ap5">关于"人该怎么活"这种大问题，此刻，你更愿意听谁的——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-ap5">
+        <div class="opt"><input type="radio" name="ap5" id="ap5a" value='{"approach":3}'><label for="ap5a">一个思路清晰、说话有条有理、逻辑站得住的人</label></div>
+        <div class="opt"><input type="radio" name="ap5" id="ap5b" value='{"approach":1}'><label for="ap5b">更想听逻辑清楚的人，但也愿意听听长辈怎么说</label></div>
+        <div class="opt"><input type="radio" name="ap5" id="ap5c" value='{"approach":-1}'><label for="ap5c">更想听长辈怎么说，但也想确认逻辑说得通</label></div>
+        <div class="opt"><input type="radio" name="ap5" id="ap5d" value='{"approach":-3}'><label for="ap5d">一个真正吃过苦、活得通透的长辈，哪怕 ta 讲不出大道理</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="g5">
+      <div class="qtext" id="qt-g5">有人对你说"每个人来到世上都带着某种使命"。这一刻，你的第一反应更接近——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-g5">
+        <div class="opt"><input type="radio" name="g5" id="g5a" value='{"ground":3}'><label for="g5a">人生本没有预设的意义，是活的过程里自己一点点造出来的</label></div>
+        <div class="opt"><input type="radio" name="g5" id="g5b" value='{"ground":1}'><label for="g5b">大概率没有预设的意义，但偶尔也想"要是有就好了"</label></div>
+        <div class="opt"><input type="radio" name="g5" id="g5c" value='{"ground":-1}'><label for="g5c">说不定真的有，但我还没找到</label></div>
+        <div class="opt"><input type="radio" name="g5" id="g5d" value='{"ground":-3}'><label for="g5d">认同，人生确实有份"本来就该完成"的功课，我的任务是找到它</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="s6">
+      <div class="qtext" id="qt-s6">体检查出一项指标异常，医生说"再观察半年才知道要不要紧"。刚看到这句话的这一刻，你更想——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-s6">
+        <div class="opt"><input type="radio" name="s6" id="s6a" value='{"stance":-3}'><label for="s6a">让这份不确定悬着，先不查了，边过日子边等</label></div>
+        <div class="opt"><input type="radio" name="s6" id="s6b" value='{"stance":-1}'><label for="s6b">会先放一放，但过几天可能还是会查查资料</label></div>
+        <div class="opt"><input type="radio" name="s6" id="s6c" value='{"stance":1}'><label for="s6c">会先查点资料，但也会告诉自己不要太紧张</label></div>
+        <div class="opt"><input type="radio" name="s6" id="s6d" value='{"stance":3}'><label for="s6d">马上到处问、反复查，尽快找个说法把它定下来</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="v5">
+      <div class="qtext" id="qt-v5">这一刻，认真想"未来还有几十年要过"，你第一反应更接近——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-v5">
+        <div class="opt"><input type="radio" name="v5" id="v5a" value='{"value":-3}'><label for="v5a">还有不少想经历、想看到的事，是值得期待的</label></div>
+        <div class="opt"><input type="radio" name="v5" id="v5b" value='{"value":-1}'><label for="v5b">大体期待，但偶尔也会觉得有点累</label></div>
+        <div class="opt"><input type="radio" name="v5" id="v5c" value='{"value":1}'><label for="v5c">大体觉得累，但偶尔也有点小期待</label></div>
+        <div class="opt"><input type="radio" name="v5" id="v5d" value='{"value":3}'><label for="v5d">说实话有点疲惫，觉得往后更多是负担和消耗</label></div>
+      </div>
+    </div>
+    <div class="quiz-q" data-qid="ap6">
+      <div class="qtext" id="qt-ap6">读到两篇讨论"人为什么要善良"的文章，一篇是很会讲故事的作家写的真实案例集，另一篇是伦理学家写的严谨论证。此刻，你会更认真读完哪一篇——</div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-ap6">
+        <div class="opt"><input type="radio" name="ap6" id="ap6a" value='{"approach":-3}'><label for="ap6a">故事案例集，看真实的人和选择更有感觉</label></div>
+        <div class="opt"><input type="radio" name="ap6" id="ap6b" value='{"approach":-1}'><label for="ap6b">大概率先看故事，但也会翻翻论证那篇</label></div>
+        <div class="opt"><input type="radio" name="ap6" id="ap6c" value='{"approach":1}'><label for="ap6c">大概率先看论证，但也会瞄一眼故事</label></div>
+        <div class="opt"><input type="radio" name="ap6" id="ap6d" value='{"approach":3}'><label for="ap6d">严谨论证那篇，想看逻辑是否站得住</label></div>
+      </div>
+    </div>
+    </div>
+
+    <div class="stepnav">
+      <button class="navbtn" id="prevBtn" disabled>‹ 上一题</button>
+      <button class="navbtn primary" id="nextBtn" disabled>下一题 ›</button>
+    </div>
+    <p class="hotline-note">这是一份思想练习，不是心理或临床评估。内容涉及死亡与存在的意义；如果这让你感到强烈不适，请优先联系专业帮助——全国心理援助热线 <b>12356</b>。</p>
+  </section>
+
+  <section id="results">
+    <div class="sec-head"><span class="num">02</span><h2>你的坐标</h2></div>
+    <div class="resultcard">
+      <div class="lab" id="labOut">最接近</div>
+      <div class="near" id="nearOut">—</div>
+      <div class="far" id="farOut">—</div>
+    </div>
+    <p class="disclaimer">这是一次哲学取向的自我练习，按知识地图的对比表手工设计，不是经过验证的心理测量工具，也不是心理或临床评估。如果测验涉及的死亡、存在的价值这些内容让你感到强烈不适，请优先联系专业帮助——全国心理援助热线 <b>12356</b>，免费。</p>
+    <button class="toggle" id="toggleDetail">展开完整坐标与软肋 ▾</button>
+
+    <div id="detail">
+      <div id="axisRows"></div>
+      <div class="blindspot" id="blindspotOut"></div>
+    </div>
+
+    <a class="gotomap" href="#roots">→ 继续往下，读完整的六家回应地图</a>
+  </section>
+</div>
 
 <div class="wrap">
 
@@ -279,7 +585,7 @@
         </div>
         <div class="fig" style="--c-root:var(--c-root)">
           <h3>尼采 <span class="years">1844–1900</span></h3>
-          <p>枢纽人物。把虚无主义<strong>诊断为文化危机，并求克服</strong>。核心：上帝已死（《快乐的科学》疯子的寓言）、价值重估、权力意志、永恒轮回（你愿意这一生无限重演吗？）、超人（价值的创造者）。</p>
+          <p>枢纽人物。把虚无主义<strong>诊断为文化危机，并求克服</strong>。核心：上帝已死（《快乐的科学》疯子的寓言）、价值重估（重新评定既有善恶标准的来源与效力）、权力意志、永恒轮回（你愿意这一生无限重演吗？）、超人（价值的创造者）。</p>
           <div class="kv"><span class="k">关键文本</span>《快乐的科学》《查拉图斯特拉如是说》《论道德的谱系》《善恶的彼岸》</div>
           <div class="pitfall"><span class="lab">学术警告 · </span>《权力意志》是尼采死后由其妹 Elisabeth 编辑拼合的<b>遗稿</b>，不是他成书的著作，学界主张谨慎，勿当定本代表作。</div>
         </div>
@@ -297,7 +603,7 @@
         <div class="qbox"><div class="tag">Descriptive · 描述性</div><div class="q">人生有没有客观意义？</div></div>
         <div class="qbox"><div class="tag">Normative · 规范性</div><div class="q">若没有，人该怎么活？</div></div>
       </div>
-      <p class="intro">还有一层容易忽略：「意义」这个词至少有三种含义，读任何材料前先分清它在说哪一种。</p>
+      <p class="intro">还有一层容易忽略：谈论「意义」至少有三种不同的方式，读任何材料前先分清它说的是哪一种。</p>
       <div class="card three">
         <div class="row"><span class="idx"></span><div><h4>宇宙 / 客观意义</h4><p>人生是否在某个超越框架（如神、宇宙目的）里有位置。多为宗教的默认预设。</p></div></div>
         <div class="row"><span class="idx"></span><div><h4>主观意义</h4><p>某个人是否感到自己的人生有意义、有投入感。可以与"客观有没有"完全脱钩。</p></div></div>
@@ -417,10 +723,10 @@
             <li><b>形而上学虚无主义</b>——（严格版本）主张根本没有对象存在，或没有客观的实在结构。</li>
             <li><b>认识论虚无主义</b>——我们无法获得任何知识或真理。</li>
             <li><b>道德（价值）虚无主义</b>——不存在客观的对错、善恶。</li>
-            <li><b>存在论（宇宙）虚无主义</b>——人生没有客观意义或目的。<span class="unsure">← 与本主题最相关的一种。</span></li>
+            <li><b>生存虚无主义</b>（existential nihilism，人生没有客观意义或目的）——与本主题最相关的一种。</li>
           </ul>
         </div>
-        <div class="example">你努力刷题考上好大学——为了找份好工作——为了买房成家——为了让孩子也能考上好大学……每一环的意义都寄托在<b>下一环</b>上，这条链却没有一个能自我奠基的终点。再把镜头拉到宇宙尺度：太阳终将吞没地球，一切痕迹归零。存在论虚无主义者据此主张：没有任何一环具有客观的重要性。注意这是一个<b>论证性的主张</b>（意义之链无处锚定），不是一种"丧"的情绪——而 Nagel 后来正是攻击这一步：从"一百万年后无所谓"推不出"现在无所谓"。<span class="src">论证类型：意义链条的无穷回退 ＋ 宇宙尺度论证；针锋相对的反驳见 Nagel《The Absurd》。</span></div>
+        <div class="example">你努力刷题考上好大学——为了找份好工作——为了买房成家——为了让孩子也能考上好大学……每一环的意义都寄托在<b>下一环</b>上，这条链却没有一个能自我奠基的终点。再把镜头拉到宇宙尺度：太阳终将吞没地球，一切痕迹归零。生存虚无主义者据此主张：没有任何一环具有客观的重要性。注意这是一个<b>论证性的主张</b>（意义之链无处锚定），不是一种"丧"的情绪——而 Nagel 后来正是攻击这一步：从"一百万年后无所谓"推不出"现在无所谓"。<span class="src">论证类型：意义链条的无穷回退 ＋ 宇宙尺度论证；针锋相对的反驳见 Nagel《The Absurd》。</span></div>
         <div class="block">
           <span class="lab">常被追问的反驳</span>
           <p class="texts">某些强版本是否<b>自我反驳</b>：宣称"没有真理"本身，是不是也在做一个真理主张？这是评估虚无主义时绕不开的一问。</p>
@@ -453,13 +759,14 @@
             <span class="chip">责任</span><span class="chip">自欺 / 坏信仰</span><span class="chip">焦虑</span>
             <span class="chip">本真 vs 非本真</span>
           </div>
+          <div class="note"><b>现象学：</b>从第一人称经验本身出发做严格描述的方法，不预设理论框架，只问"事情在意识里显现为什么样子"——存在主义大量借用这套方法（见 §3 对比表"方法与文风"一行）。</div>
         </div>
         <div class="example">二战期间，一个学生来问萨特：哥哥已战死，母亲只剩他一个依靠——该留下照顾母亲，还是投奔自由法国军队？基督教伦理与康德伦理都给不出唯一解；甚至"找谁请教"这个动作本身已经是选择（你选谁，就已预示了想听什么）。萨特的回答："你是自由的，去选择吧——也就是说，去创造。"没有先定的本质替你决定，<b>你的选择定义了你</b>，而你必须承担它的全部重量。另一个经典形象是"咖啡馆侍应生"：动作精确得像在<b>扮演</b>"侍应生"这个角色——这就是"自欺"：用一个固定身份逃避自己的自由。<span class="src">出处：学生一例见《存在主义是一种人道主义》；侍应生一例见《存在与虚无》。</span></div>
         <div class="block">
           <span class="lab">关键人物</span>
           <ul class="plist">
             <li><b>海德格尔（1889–1976）</b>——此在（Dasein）、被抛（Geworfenheit）、向死存在、本真 vs "常人"（das Man）、焦虑揭示存在。文本《存在与时间》(1927)。
-              <div class="note">① 海德格尔本人<b>拒绝</b>"存在主义者"标签（《关于人道主义的书信》回应萨特）。<br>② 其纳粹关联是真实且需中立面对的传记问题。<br>③ <span class="unsure">中译通行本为陈嘉映、王庆节译（三联）——此点我较确定；术语译名本身即是一种解释，读时留意。</span></div>
+              <div class="note">① 海德格尔本人<b>拒绝</b>"存在主义者"标签（《关于人道主义的书信》回应萨特）。<br>② 其纳粹关联是真实且需中立面对的传记问题。<br>③ 中译通行本为陈嘉映、王庆节译（三联）；术语译名本身即是一种解释，读时留意。</div>
             </li>
             <li><b>萨特（1905–1980）</b>——把存在主义系统化并<b>接受</b>该标签。激进自由、自欺、他人的凝视（"他人即地狱"）。入门读演讲《存在主义是一种人道主义》；进阶《存在与虚无》(1943，很难)；文学《恶心》《禁闭》。</li>
             <li><b>波伏娃（1908–1986）</b>——独立且重要的哲学家（长期被低估为"萨特的伴侣"）。《模糊性的道德》是存在主义伦理学里最清晰的一本，正面回应"自由如何不流于任意"；《第二性》把存在主义用于性别，"女人不是天生的，而是形成的"。</li>
@@ -504,7 +811,7 @@
         </div>
         <div class="block">
           <span class="lab">内部分歧</span>
-          <p class="texts">《反抗者》(1951) 引发了<b>萨特—加缪决裂</b>（围绕暴力与政治）。读这段公案，最能看清"存在主义阵营"内部的真实张力。</p>
+          <p class="texts">《反抗者》(1951) 引发了<b>萨特—加缪决裂</b>（围绕暴力与政治）。读这段公案，最能看清这批同代法国思想家之间的真实张力——哪怕"存在主义"这个标签，圈内人的认领都不一致（加缪本人就拒绝它，见下方"常见误读"）。</p>
         </div>
         <div class="pitfall"><span class="lab">常见误读 · </span>加缪本人<b>拒绝</b>"存在主义 / 虚无主义"两个标签；他反对虚无带来的"什么都行"，走向的是反抗与人的团结。</div>
         <div class="note">内容提示（非心理干预）：这一支的核心问题字面上就是"人为什么不该自杀"，材料本身直接触及此类议题——按严肃的哲学探究来读即可，这是文本的题中之义。</div>
@@ -557,7 +864,7 @@
       <div class="top">
         <div class="rlabel">Analytic philosophy ·「专业」关键层</div>
         <h3>分析哲学的意义研究 <em>／ 不站队，拆概念</em></h3>
-        <p class="stance">不站队某个"主义"，而是把<strong>"意义"这个概念本身</strong>拆开来严格分析。中文哲普几乎跳过这层——它正是"专业"与"文青"的分水岭。</p>
+        <p class="stance">不站队某个"主义"，而是把<strong>"意义"这个概念本身</strong>拆开来严格分析。中文哲普几乎跳过这层——它正是"专业哲学"与"大众哲普"的分水岭。</p>
       </div>
       <div class="body">
         <div class="example">Susan Wolf 的两个对照案例：A 终日独自玩数独、抽大麻，主观上投入且快乐——多数人直觉这不算"有意义的人生"；B 出于纯粹义务做慈善，事情客观上很有价值，但他全程麻木厌倦——直觉上也缺了点什么。结论：意义 ＝ <b>主观投入 × 客观值得</b>，缺一不可。这就是分析哲学的典型打法：不宣讲人生态度，而是用反例把概念的必要条件逼出来。Nozick 的"体验机"同理：一台机器能给你任何完美体验，你会永久接入吗？多数人的犹豫说明——我们要的不只是"感觉上有意义"。<span class="src">出处：Wolf《Meaning in Life and Why It Matters》；Nozick《无政府、国家和乌托邦》。</span></div>
@@ -567,7 +874,7 @@
             <li><b>Thomas Nagel（1937– ）</b>——论文《The Absurd》(1971)：荒诞来自"认真投入"与"能抽身旁观自己"这两种能力的碰撞；回应是<b>反讽</b>，而非绝望或英雄式反抗（暗含对加缪的温和反驳）。入门可读小书《你的第一本哲学书》。</li>
             <li><b>Bernard Williams（1929–2003）</b>——《The Makropulos Case》：不朽反而带来无聊/无意义，反过来追问意义是否<b>需要有限性</b>。</li>
             <li><b>Susan Wolf（1942– ）</b>——《Meaning in Life and Why It Matters》(2010)：意义 = "<b>主观吸引</b>"遇上"<b>客观值得</b>"（active engagement in projects of worth）；意义既非幸福、亦非道德。</li>
-            <li><b>Thaddeus Metz</b>——《Meaning in Life: An Analytic Study》(2013)：分析传统最系统的专著，提出 超自然主义／自然主义（主观 vs 客观）／非自然主义 的分类框架。<span class="unsure">（他也是 SEP「生命的意义」条目作者——此点我较确定。）</span></li>
+            <li><b>Thaddeus Metz</b>——《Meaning in Life: An Analytic Study》(2013)：分析传统最系统的专著，提出 超自然主义／自然主义（主观 vs 客观）／非自然主义 的分类框架。（他也是 SEP「生命的意义」条目作者。）</li>
             <li><b>Robert Nozick（1938–2002）</b>——"体验机"思想实验：若一台机器能让你体验任何愉悦，你会永远接入吗？多数人的犹豫，说明我们要的不只是主观感受。</li>
           </ul>
         </div>
@@ -624,17 +931,17 @@
         <h2>另一套坐标 · 非西方</h2>
         <span class="sub">避免把西方经典谱系当成唯一的地图。</span>
       </div>
-      <p class="intro">这些传统的特别之处在于：它们往往不是去<strong>"回答"</strong>意义问题，而是去<strong>"消解"</strong>它——让追问本身松脱。</p>
+      <p class="intro">这些传统的特别之处在于：它们往往不是去<strong>"回答"</strong>意义问题，而是去<strong>"消解"</strong>它——让追问本身松脱。（下面只举佛教与道家两个入口示例，不代表非西方传统的全貌。）</p>
       <div class="fig-grid">
         <div class="fig" style="--c-root:var(--c-root)">
           <h3>佛教 · 空与无我</h3>
-          <p>空（śūnyatā）：事物无固定自性。无我（anātman）：并不存在一个固定实体的"自我"。这<strong>直接挑战</strong>存在主义大多默认的"实体性自我"。</p>
+          <p>空（śūnyatā）：事物无固定自性。无我（anātman）：并不存在一个固定实体的"自我"。这<strong>直接挑战</strong>存在主义的地基——那个能做选择、为自己负全责的自主主体；无我消解的正是这个能动主体本身（而不是某种"实体性自我"，萨特、海德格尔其实也反对后者）。</p>
           <div class="kv"><span class="k">代表</span>龙树（Nāgārjuna）· 中观</div>
         </div>
         <div class="fig" style="--c-root:var(--c-root)">
           <h3>道家 · 庄子</h3>
           <p>逍遥、无为、齐物。倾向于让"意义焦虑"本身<strong>松脱下来</strong>，而不是去建立一个新的意义框架。</p>
-          <div class="kv"><span class="k">附</span>斯多亚（爱比克泰德、马可·奥勒留）区分"能控制/不能控制"，及其当代复兴</div>
+          <div class="kv"><span class="k">附</span>斯多亚（爱比克泰德、马可·奥勒留——虽属西方传统，但走的也是类似的"松脱"路径，一并提及）区分"能控制/不能控制"，及其当代复兴</div>
         </div>
       </div>
       <div class="pitfall" style="margin-top:16px"><span class="lab">重要克制 · </span>不要把这些统统压成"东方存在主义"。它们是<b>不同的框架、不同的结论</b>；声称它们与西方"殊途同归"是一种常见的偷懒。</div>
@@ -652,7 +959,7 @@
         <div class="myth"><span class="x">✕</span><div class="t"><b>"尼采是虚无主义者"</b><span>恰恰相反——他把虚无诊断为文化危机，并毕生尝试克服它。</span></div></div>
         <div class="myth"><span class="x">✕</span><div class="t"><b>"加缪是存在主义者 / 虚无主义者"</b><span>他明确拒绝这两个标签，也拒绝信仰之跃这种"哲学自杀"。</span></div></div>
         <div class="myth"><span class="x">✕</span><div class="t"><b>"存在主义 = 及时行乐、随心所欲"</b><span>正好反了——它的核心是激进的责任，比多数道德学说更沉重。</span></div></div>
-        <div class="myth"><span class="x">✕</span><div class="t"><b>"存在主义阵营铁板一块"</b><span>萨特—加缪因《反抗者》公开决裂；内部有真实且深刻的分歧。</span></div></div>
+        <div class="myth"><span class="x">✕</span><div class="t"><b>"虚无主义 = 道德沦丧、为所欲为"</b><span>把"人生没有客观意义"（生存虚无主义）和"没有对错"（道德虚无主义）混为一谈——虚无主义本身不给"该怎么活"的答案，不等于允许任何行为（§虚无主义已区分四种类型，别混）。</span></div></div>
       </div>
     </section>
 
@@ -676,25 +983,179 @@
 </footer>
 
 <script>
-  // active TOC via IntersectionObserver
-  const links = [...document.querySelectorAll('nav.toc a')];
-  const map = {};
-  links.forEach(a=>{const id=a.getAttribute('href').slice(1); const el=document.getElementById(id); if(el) map[id]=a;});
-  const secObserver = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        links.forEach(l=>l.classList.remove('active'));
-        const a=map[e.target.id]; if(a) a.classList.add('active');
-      }
-    });
-  },{rootMargin:'-30% 0px -60% 0px',threshold:0});
-  Object.values(map).forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1)); if(el) secObserver.observe(el);});
+/* ============ 人生剧本模拟器：计分与翻页 ============ */
+const AXES = [
+  {key:'ground',   label:'地基 Ground',   poleA:'有超越性地基', poleB:'无客观地基'},
+  {key:'stance',   label:'姿态 Stance',   poleA:'直面并承受张力', poleB:'化解·超越·松脱'},
+  {key:'value',    label:'净估值 Value',  poleA:'肯定生命·值得', poleB:'苦为底色·否定'},
+  {key:'approach', label:'进路 Approach', poleA:'生存体验·文学', poleB:'概念分析·论证'},
+];
 
-  // reveal on scroll
-  const rev = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target);} });
-  },{rootMargin:'0px 0px -8% 0px',threshold:.05});
-  document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
+const STANCES = {
+  nihil:    {name:'虚无主义',     anchor:'nihil',
+    coord:{ground:3.0, stance:0.0,  value:0.0,  approach:0.5},
+    blindspot:'强版本疑似自我反驳:"没有真理"亦是真理主张。'},
+  exist:    {name:'存在主义',     anchor:'exist',
+    coord:{ground:2.5, stance:-2.5, value:-2.5, approach:-2.0},
+    blindspot:'"自创意义"两难:要么任意,要么偷偷预设客观价值。'},
+  absurd:   {name:'荒诞主义',     anchor:'absurd',
+    coord:{ground:2.0, stance:-3.0, value:-2.0, approach:-2.0},
+    blindspot:'Nagel:英雄式反抗是反应过度,反讽足矣。'},
+  pess:     {name:'悲观·反出生',  anchor:'pess',
+    coord:{ground:3.0, stance:-2.0, value:3.0,  approach:1.0},
+    blindspot:'"不存在者"的利益能否被这样比较,备受质疑。'},
+  analytic: {name:'分析哲学',     anchor:'analytic',
+    coord:{ground:0.0, stance:1.0,  value:0.0,  approach:3.0},
+    blindspot:'被批书斋化,绕开了活生生的生存体验。'},
+  relig:    {name:'宗教式回应',   anchor:'relig',
+    coord:{ground:-3.0, stance:3.0, value:-3.0, approach:-2.0},
+    blindspot:'被加缪称为"哲学自杀";跃过论证即放弃说理。'},
+};
+
+const MIDPOINT_THRESHOLD = 0.8;
+
+function getUserScores(){
+  const sums = {}, counts = {};
+  AXES.forEach(a => { sums[a.key]=0; counts[a.key]=0; });
+  let answeredAll = true;
+  document.querySelectorAll('.quiz-q').forEach(q => {
+    const checked = q.querySelector('input:checked');
+    if(!checked){ answeredAll = false; return; }
+    let deltas;
+    try{ deltas = JSON.parse(checked.value); }
+    catch(err){ console.error('无法解析题目答案，已跳过该题：', q.dataset.qid, err); answeredAll = false; return; }
+    Object.entries(deltas).forEach(([axis, val]) => {
+      sums[axis] += val;
+      counts[axis] += 1;
+    });
+  });
+  if(!answeredAll) return null;
+  const scores = {};
+  AXES.forEach(a => { scores[a.key] = counts[a.key] ? sums[a.key]/counts[a.key] : 0; });
+  return scores;
+}
+
+function dist(a, b){
+  return Math.sqrt(AXES.reduce((s,ax) => s + Math.pow(a[ax.key]-b[ax.key],2), 0));
+}
+
+function poleLabel(axis, score){
+  if(Math.abs(score) < MIDPOINT_THRESHOLD) return '居中 / 摇摆 —';
+  return score < 0 ? axis.poleA : axis.poleB;
+}
+
+function render(){
+  const scores = getUserScores();
+  const resultsEl = document.getElementById('results');
+  if(!scores){ resultsEl.classList.remove('show'); return; }
+  resultsEl.classList.add('show');
+
+  const axisRows = document.getElementById('axisRows');
+  axisRows.innerHTML = AXES.map(a => {
+    const v = scores[a.key];
+    const pct = ((v + 3) / 6) * 100;
+    return `<div class="axisrow">
+      <div class="aname">${a.label} · ${poleLabel(a, v)}</div>
+      <div class="axisbar"><div class="mid"></div><div class="fill" style="left:${pct}%"></div></div>
+      <div class="axislabels"><span>${a.poleA}</span><span>${a.poleB}</span></div>
+      <div class="axisval">score = ${v.toFixed(2)}</div>
+    </div>`;
+  }).join('');
+
+  // 四轴都接近居中：不强行给出"最接近"，如实呈现这本身就是一种结果
+  const allCentered = AXES.every(a => Math.abs(scores[a.key]) < MIDPOINT_THRESHOLD);
+  if(allCentered){
+    document.getElementById('labOut').textContent = '你的坐标';
+    document.getElementById('nearOut').innerHTML = '四个维度都接近居中';
+    document.getElementById('farOut').innerHTML =
+      '六家目前离你都差不多远——这本身是诚实的结果：还没有一家"抓住"你。下面随便挑一家读读看都可以。';
+    document.getElementById('blindspotOut').innerHTML = '';
+    return;
+  }
+
+  const ranked = Object.entries(STANCES)
+    .map(([key, s]) => ({key, ...s, d: dist(scores, s.coord)}))
+    .sort((a,b) => a.d - b.d);
+  const nearest = ranked[0];
+  const nearTies = ranked.filter(s => Math.abs(s.d - nearest.d) < 0.4);
+  const farthest = ranked[ranked.length-1];
+
+  document.getElementById('labOut').textContent = '最接近';
+  document.getElementById('nearOut').innerHTML =
+    nearTies.map(s => `<a href="#${s.anchor}"><b>${s.name}</b></a>`).join('、');
+  document.getElementById('farOut').innerHTML =
+    `最远：<a href="#${farthest.anchor}"><b>${farthest.name}</b></a> — 值得去撞一撞`;
+
+  document.getElementById('blindspotOut').innerHTML = nearTies.map(s =>
+    `<div><b>${s.name} 最常被打的软肋：</b>${s.blindspot}
+     <div class="srclink"><a href="#${s.anchor}">→ 跳到 ${s.name} 完整章节</a></div></div>`
+  ).join('<hr style="border:none;border-top:1px dashed #EBCBBB;margin:10px 0">');
+}
+
+/* ---------- pagination stepper ---------- */
+const questionEls = Array.from(document.querySelectorAll('.quiz-q'));
+let currentStep = 0;
+
+function updateNav(){
+  const q = questionEls[currentStep];
+  document.getElementById('progressFill').style.width = ((currentStep+1)/questionEls.length*100) + '%';
+  document.getElementById('stepCount').textContent = (currentStep+1) + ' / ' + questionEls.length;
+  document.getElementById('prevBtn').disabled = currentStep === 0;
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.disabled = !q.querySelector('input:checked');
+  nextBtn.textContent = currentStep === questionEls.length - 1 ? '查看结果' : '下一题 ›';
+}
+
+function showStep(i){
+  questionEls.forEach((q, idx) => q.classList.toggle('active', idx === i));
+  currentStep = i;
+  updateNav();
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if(currentStep > 0) showStep(currentStep - 1);
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if(currentStep < questionEls.length - 1){
+    showStep(currentStep + 1);
+  } else {
+    document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+});
+
+document.querySelectorAll('.quiz-q input').forEach(inp => inp.addEventListener('change', () => {
+  render();
+  updateNav();
+}));
+
+showStep(0);
+
+document.getElementById('toggleDetail').addEventListener('click', () => {
+  const d = document.getElementById('detail');
+  const open = d.classList.toggle('show');
+  document.getElementById('toggleDetail').textContent = open ? '收起 ▴' : '展开完整坐标与软肋 ▾';
+});
+
+/* ============ 知识地图：目录高亮与滚动浮现 ============ */
+// active TOC via IntersectionObserver
+const links = [...document.querySelectorAll('nav.toc a')];
+const map = {};
+links.forEach(a=>{const id=a.getAttribute('href').slice(1); const el=document.getElementById(id); if(el) map[id]=a;});
+const secObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const a=map[e.target.id]; if(a) a.classList.add('active');
+    }
+  });
+},{rootMargin:'-30% 0px -60% 0px',threshold:0});
+Object.values(map).forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1)); if(el) secObserver.observe(el);});
+
+// reveal on scroll
+const rev = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target);} });
+},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
 </script>
 
 </body>
