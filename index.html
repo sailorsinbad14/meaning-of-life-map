@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生命意义哲学 · 知识地图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F0E6; --paper-2:#EAE3D3; --card:#FBF8F1;
+    --ink:#14201E; --ink-soft:#24322F;
+    --text:#2A2A26; --text-soft:#5F5C52; --faint:#8B8577;
+    --line:#DBD2BF;
+    --c-root:#A8894E; --c-nihil:#7A7A76; --c-exist:#C1743F;
+    --c-absurd:#B04A34; --c-pess:#4E6670; --c-analytic:#3C7862; --c-relig:#75669B;
+    --serif:'Noto Serif SC','Songti SC','STSong','SimSun',Georgia,serif;
+    --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--text);font-family:var(--sans);
+    font-weight:400;line-height:1.75;font-size:15.5px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--ink);color:#EDE7D8;padding:64px 32px 56px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(1200px 400px at 78% -10%,rgba(193,116,63,.10),transparent 60%);pointer-events:none}
+  .hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+  .eyebrow{font-size:12.5px;letter-spacing:.34em;text-transform:uppercase;color:#B9A98A;font-weight:500}
+  .hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,6vw,62px);
+    line-height:1.08;margin:18px 0 8px;letter-spacing:.01em;color:#F5EFDF}
+  .hero .lede{max-width:640px;color:#CFC7B4;font-size:16px;margin-top:14px}
+  /* the gap signature */
+  .gap{margin-top:40px;display:flex;align-items:center;gap:0;max-width:760px}
+  .gap .side{font-family:var(--serif);font-size:15px;color:#D8CFB8;white-space:nowrap}
+  .gap .rule{flex:1;height:1px;background:linear-gradient(90deg,#5a6b66,transparent 45%,transparent 55%,#5a6b66);
+    margin:0 16px;position:relative}
+  .gap .rule::before{content:"＝ 荒诞";position:absolute;left:50%;top:-11px;transform:translateX(-50%);
+    font-family:var(--serif);font-size:12.5px;color:#B04A34;background:var(--ink);padding:0 8px;letter-spacing:.1em}
+  .hero .stamp{margin-top:34px;font-size:12.5px;color:#9C947F;max-width:720px;line-height:1.6}
+
+  /* ---------- LAYOUT ---------- */
+  .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:212px 1fr;gap:44px;
+    padding:44px 32px 90px;align-items:start}
+  /* sidebar */
+  nav.toc{position:sticky;top:24px;font-size:13.5px}
+  nav.toc .legend-title,nav.toc .toc-title{font-family:var(--serif);font-weight:700;font-size:12px;
+    letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin:0 0 12px}
+  nav.toc ol{list-style:none}
+  nav.toc li{margin:2px 0}
+  nav.toc a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--text-soft);
+    padding:5px 8px;border-radius:6px;transition:background .15s,color .15s;line-height:1.4}
+  nav.toc a:hover{background:var(--paper-2);color:var(--text)}
+  nav.toc a.active{background:var(--ink);color:#EDE7D8}
+  nav.toc a .n{font-family:var(--serif);font-size:12px;opacity:.65;min-width:14px}
+  nav.toc a .dot{width:8px;height:8px;border-radius:50%;background:var(--dot,#ccc);flex:0 0 auto;transform:translateY(1px)}
+  .legend{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+  .legend ul{list-style:none;font-size:12.5px;color:var(--text-soft)}
+  .legend li{display:flex;align-items:center;gap:9px;margin:7px 0}
+  .legend .sw{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+
+  main{min-width:0}
+
+  /* section shell */
+  section{margin-bottom:56px;scroll-margin-top:20px}
+  .sec-head{display:flex;align-items:flex-end;gap:14px;padding-bottom:14px;
+    border-bottom:2px solid var(--ink);margin-bottom:24px}
+  .sec-head .num{font-family:var(--serif);font-weight:900;font-size:40px;line-height:.8;color:var(--c-root)}
+  .sec-head h2{font-family:var(--serif);font-weight:700;font-size:25px;letter-spacing:.01em}
+  .sec-head .sub{margin-left:auto;font-size:13px;color:var(--faint);padding-bottom:5px;text-align:right;max-width:340px}
+  .intro{color:var(--text-soft);margin-bottom:24px;max-width:760px}
+  .intro strong{color:var(--text);font-weight:600}
+
+  /* generic card */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px 24px;margin-bottom:16px;position:relative}
+  .fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.fig-grid{grid-template-columns:1fr}}
+  .fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+    border-left:4px solid var(--c-root)}
+  .fig h3{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:2px}
+  .fig .years{font-size:12px;color:var(--faint);font-weight:400;font-family:var(--sans)}
+  .fig p{font-size:14.5px;margin-top:9px;color:var(--text-soft)}
+  .fig p strong{color:var(--text);font-weight:600}
+  .kv{font-size:13.5px;color:var(--text-soft);margin-top:11px}
+  .kv .k{font-family:var(--serif);color:var(--text);font-weight:600;margin-right:6px}
+
+  /* region cards (§3) */
+  .region{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:0;margin-bottom:20px;overflow:hidden}
+  .region .top{padding:22px 26px 18px;border-left:6px solid var(--c);position:relative}
+  .region .rlabel{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c);font-weight:700}
+  .region h3{font-family:var(--serif);font-size:23px;font-weight:700;margin:4px 0 8px}
+  .region h3 em{font-style:normal;color:var(--faint);font-size:15px;font-weight:400;font-family:var(--sans)}
+  .region .stance{font-size:15.5px;color:var(--text)}
+  .region .body{padding:4px 26px 24px;border-left:6px solid var(--c)}
+  .block{margin-top:16px}
+  .block > .lab{font-family:var(--serif);font-size:12px;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--faint);display:block;margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:12.5px;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:20px;padding:4px 12px;color:var(--text-soft)}
+  .plist{list-style:none;font-size:14px}
+  .plist li{padding:8px 0;border-top:1px dashed var(--line)}
+  .plist li:first-child{border-top:none}
+  .plist b{font-family:var(--serif);font-weight:700;color:var(--text)}
+  .texts{font-size:13.5px;color:var(--text-soft)}
+  .texts b{color:var(--text);font-weight:500}
+
+  .pitfall{margin-top:16px;background:#FBEDE6;border:1px solid #EBCBBB;border-radius:10px;
+    padding:12px 16px;font-size:13.5px;color:#7C3A28}
+  .pitfall .lab{font-weight:700;font-family:var(--serif);letter-spacing:.05em}
+  .note{margin-top:12px;background:var(--paper-2);border-radius:9px;padding:11px 15px;
+    font-size:12.8px;color:var(--text-soft);border-left:3px solid var(--faint)}
+  .note b{color:var(--text)}
+  .unsure{color:#7C3A28}
+
+  /* two-question block (§2) */
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+  @media(max-width:680px){.qgrid{grid-template-columns:1fr}}
+  .qbox{background:var(--ink);color:#EDE7D8;border-radius:12px;padding:22px 24px}
+  .qbox .tag{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#B9A98A}
+  .qbox .q{font-family:var(--serif);font-size:20px;font-weight:600;margin-top:6px;color:#F5EFDF}
+  .three{counter-reset:t}
+  .three .row{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+  .three .row:first-child{border-top:none}
+  .three .idx{counter-increment:t;font-family:var(--serif);font-weight:900;font-size:22px;
+    color:var(--c-analytic);min-width:26px}
+  .three .idx::before{content:counter(t)}
+  .three h4{font-family:var(--serif);font-size:16px;margin-bottom:2px}
+  .three p{font-size:14px;color:var(--text-soft)}
+
+  /* pitfalls band (§5) */
+  .myths{background:var(--ink);border-radius:16px;padding:8px 4px}
+  .myth{display:flex;gap:18px;padding:18px 26px;align-items:baseline;border-bottom:1px solid #2c3a37}
+  .myth:last-child{border-bottom:none}
+  .myth .x{font-family:var(--serif);font-size:26px;color:#B04A34;line-height:1;flex:0 0 auto}
+  .myth .t{color:#E6DFCE}
+  .myth .t b{font-family:var(--serif);color:#F3ECD9;font-weight:700}
+  .myth .t span{display:block;color:#A79E88;font-size:13.5px;margin-top:3px}
+
+  /* footer */
+  footer{background:var(--paper-2);border-top:1px solid var(--line);padding:40px 32px 60px}
+  .foot-inner{max-width:1180px;margin:0 auto;font-size:13.5px;color:var(--text-soft)}
+  .foot-inner h4{font-family:var(--serif);font-size:15px;color:var(--text);margin-bottom:10px}
+  .rank{list-style:none;margin:8px 0 22px}
+  .rank li{padding:5px 0;padding-left:22px;position:relative}
+  .rank li::before{content:"›";position:absolute;left:4px;color:var(--c-root);font-weight:700}
+  .foot-inner .cap{margin-top:18px;font-size:12.5px;color:var(--faint);line-height:1.7}
+
+  /* ---------- reading lists ---------- */
+  .readlist{list-style:none;counter-reset:r;font-size:14px}
+  .readlist li{counter-increment:r;position:relative;padding:9px 0 9px 36px;border-top:1px dashed var(--line)}
+  .readlist li:first-child{border-top:none}
+  .readlist li::before{content:counter(r);position:absolute;left:0;top:11px;width:22px;height:22px;
+    border-radius:50%;background:var(--c,var(--c-root));color:#FBF8F1;font-family:var(--serif);
+    font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+  .readlist b{font-weight:600;color:var(--text)}
+  .readlist .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;
+    padding:1px 7px;margin-left:7px;color:var(--text-soft);background:var(--paper-2);vertical-align:1px;white-space:nowrap}
+  .readlist .why{display:block;font-size:12.8px;color:var(--faint);margin-top:2px}
+
+  /* ---------- example boxes ---------- */
+  .example{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--paper-2);
+    padding:16px 18px 16px 56px;position:relative;font-size:14px;color:var(--text-soft)}
+  .example::before{content:"例";position:absolute;left:16px;top:17px;width:26px;height:26px;border-radius:7px;
+    background:var(--c,var(--c-root));color:#FBF8F1;font-family:var(--serif);font-weight:700;font-size:14px;
+    display:flex;align-items:center;justify-content:center}
+  .example b{color:var(--text);font-weight:600}
+  .example .src{display:block;margin-top:9px;font-size:12px;color:var(--faint)}
+
+  /* ---------- comparison table ---------- */
+  .cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  table.cmp{border-collapse:collapse;width:100%;min-width:1120px;font-size:13.2px}
+  .cmp th,.cmp td{padding:13px 14px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);line-height:1.62}
+  .cmp thead th{font-family:var(--serif);font-size:14.5px;color:#FBF8F1;letter-spacing:.04em}
+  .cmp thead th:first-child{background:var(--ink)}
+  .cmp tbody th{font-family:var(--serif);font-weight:700;color:var(--text);background:var(--paper-2);
+    min-width:104px;position:sticky;left:0;border-right:1px solid var(--line);font-size:13.5px}
+  .cmp td{min-width:158px;color:var(--text-soft)}
+  .cmp td b{color:var(--text);font-weight:600}
+  .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:none}
+  .cmp-hint{font-size:12px;color:var(--faint);margin-top:8px}
+
+  @media(max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:0;padding:28px 20px 70px}
+    nav.toc{position:static;margin-bottom:34px;padding:18px;background:var(--card);
+      border:1px solid var(--line);border-radius:12px}
+    nav.toc ol{columns:2;column-gap:16px}
+    .legend{columns:2;column-gap:16px}
+    .hero{padding:48px 20px 44px}
+    .sec-head .sub{display:none}
+  }
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">生命意义哲学 · 全景知识地图</div>
+    <h1>在沉默的宇宙里<br>追问意义</h1>
+    <p class="lede">把全景地图填成一份可查阅的知识册。读法不变——下面所有「主义」都不是孤立的标签，而是对<strong style="color:#E6C79A;font-weight:600">同一个问题</strong>给出的不同回应。</p>
+    <div class="gap">
+      <span class="side">人对意义的追问</span>
+      <span class="rule"></span>
+      <span class="side">宇宙的沉默</span>
+    </div>
+    <p class="stamp">内容为稳定的哲学史知识，无需实时检索。文中区分「较确定的事实」与需要你自己判断的部分；不确定处（多为中译版本）已明确标注。区域颜色沿用全景地图，方便对照。</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- SIDEBAR -->
+  <nav class="toc" aria-label="目录">
+    <div class="toc-title">脉络</div>
+    <ol>
+      <li><a href="#roots"><span class="n">①</span><span class="dot" style="--dot:var(--c-root)"></span>根源</a></li>
+      <li><a href="#core"><span class="n">②</span><span class="dot" style="--dot:var(--ink)"></span>核心问题</a></li>
+      <li><a href="#compare"><span class="n">③</span><span class="dot" style="--dot:var(--ink)"></span>横向对比</a></li>
+      <li><a href="#nihil"><span class="n">④</span><span class="dot" style="--dot:var(--c-nihil)"></span>虚无主义</a></li>
+      <li><a href="#exist"><span class="n"> </span><span class="dot" style="--dot:var(--c-exist)"></span>存在主义</a></li>
+      <li><a href="#absurd"><span class="n"> </span><span class="dot" style="--dot:var(--c-absurd)"></span>荒诞主义</a></li>
+      <li><a href="#pess"><span class="n"> </span><span class="dot" style="--dot:var(--c-pess)"></span>悲观·反出生</a></li>
+      <li><a href="#analytic"><span class="n"> </span><span class="dot" style="--dot:var(--c-analytic)"></span>分析哲学</a></li>
+      <li><a href="#relig"><span class="n"> </span><span class="dot" style="--dot:var(--c-relig)"></span>宗教式回应</a></li>
+      <li><a href="#nonwest"><span class="n">⑤</span><span class="dot" style="--dot:var(--c-root)"></span>非西方</a></li>
+      <li><a href="#myths"><span class="n">⑥</span><span class="dot" style="--dot:var(--c-absurd)"></span>四个反常识</a></li>
+    </ol>
+    <div class="legend">
+      <div class="legend-title">图例</div>
+      <ul>
+        <li><span class="sw" style="background:var(--c-nihil)"></span>虚无（起点）</li>
+        <li><span class="sw" style="background:var(--c-exist)"></span>存在主义</li>
+        <li><span class="sw" style="background:var(--c-absurd)"></span>荒诞主义</li>
+        <li><span class="sw" style="background:var(--c-pess)"></span>悲观·反出生</li>
+        <li><span class="sw" style="background:var(--c-analytic)"></span>分析哲学</li>
+        <li><span class="sw" style="background:var(--c-relig)"></span>宗教式</li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ① ROOTS -->
+    <section id="roots" class="reveal">
+      <div class="sec-head">
+        <span class="num">①</span>
+        <h2>根源：危机从哪来</h2>
+        <span class="sub">不懂根源，后面各家的回应会显得空洞。</span>
+      </div>
+      <p class="intro">启蒙以降，宗教与宇宙论不再<strong>自动供给</strong>意义。尼采用「上帝已死」概括这一断裂——它不是无神论口号，而是说支撑西方价值的地基塌了，虚无主义随之逼近。下面四个人，是最早把这场危机讲清楚的人。</p>
+
+      <div class="fig-grid">
+        <div class="fig" style="--c-root:var(--c-pess)">
+          <h3>叔本华 <span class="years">1788–1860</span></h3>
+          <p>世界的本质是盲目的<strong>「意志」</strong>，永不满足，因此生命以痛苦与无聊为底色。为整场危机提供了"悲观底色"。</p>
+          <div class="kv"><span class="k">关键文本</span>《作为意志和表象的世界》</div>
+          <div class="kv"><span class="k">影响</span>直接塑造了青年尼采（后被尼采反叛）</div>
+        </div>
+        <div class="fig" style="--c-root:var(--c-exist)">
+          <h3>克尔凯郭尔 <span class="years">1813–1855</span></h3>
+          <p>常被称为<strong>「存在主义之父」</strong>。强调对抗体系与群体的"单独的个体"；自由带来的<strong>焦虑</strong>；在理性尽头的<strong>信仰之跃</strong>；人生三境界（审美→伦理→宗教）。</p>
+          <div class="kv"><span class="k">关键文本</span>《恐惧与颤栗》《非此即彼》《致死的疾病》《焦虑的概念》</div>
+          <div class="note">他大量用化名写作，不同化名代表不同立场，别当成他本人的直接主张。</div>
+        </div>
+        <div class="fig" style="--c-root:var(--c-nihil)">
+          <h3>陀思妥耶夫斯基 <span class="years">1821–1881</span></h3>
+          <p>以<strong>文学</strong>形式提出问题，深刻影响存在主义。《地下室手记》写非理性与自由的悖论；《卡拉马佐夫兄弟》里伊凡的"反叛"与"宗教大法官"是核心场景。</p>
+          <div class="note"><b>精确性提示：</b>广传的「若上帝不存在，一切都被允许」是萨特转述并归给陀氏的<b>观念</b>（对应伊凡立场），并非小说里的逐字原句。</div>
+        </div>
+        <div class="fig" style="--c-root:var(--c-root)">
+          <h3>尼采 <span class="years">1844–1900</span></h3>
+          <p>枢纽人物。把虚无主义<strong>诊断为文化危机，并求克服</strong>。核心：上帝已死（《快乐的科学》疯子的寓言）、价值重估、权力意志、永恒轮回（你愿意这一生无限重演吗？）、超人（价值的创造者）。</p>
+          <div class="kv"><span class="k">关键文本</span>《快乐的科学》《查拉图斯特拉如是说》《论道德的谱系》《善恶的彼岸》</div>
+          <div class="pitfall"><span class="lab">学术警告 · </span>《权力意志》是尼采死后由其妹 Elisabeth 编辑拼合的<b>遗稿</b>，不是他成书的著作，学界主张谨慎，勿当定本代表作。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② CORE -->
+    <section id="core" class="reveal">
+      <div class="sec-head">
+        <span class="num" style="color:var(--ink)">②</span>
+        <h2>核心问题</h2>
+        <span class="sub">被逼出来的问题其实是「两个」，混用是混乱之源。</span>
+      </div>
+      <div class="qgrid">
+        <div class="qbox"><div class="tag">Descriptive · 描述性</div><div class="q">人生有没有客观意义？</div></div>
+        <div class="qbox"><div class="tag">Normative · 规范性</div><div class="q">若没有，人该怎么活？</div></div>
+      </div>
+      <p class="intro">还有一层容易忽略：「意义」这个词至少有三种含义，读任何材料前先分清它在说哪一种。</p>
+      <div class="card three">
+        <div class="row"><span class="idx"></span><div><h4>宇宙 / 客观意义</h4><p>人生是否在某个超越框架（如神、宇宙目的）里有位置。多为宗教的默认预设。</p></div></div>
+        <div class="row"><span class="idx"></span><div><h4>主观意义</h4><p>某个人是否感到自己的人生有意义、有投入感。可以与"客观有没有"完全脱钩。</p></div></div>
+        <div class="row"><span class="idx"></span><div><h4>概念分析</h4><p>把"有意义"当作一个可定义、可给条件的概念来研究——这是分析哲学的路子（见 §分析哲学）。</p></div></div>
+      </div>
+    </section>
+
+    <!-- ③ 横向对比 -->
+    <section id="compare" class="reveal">
+      <div class="sec-head">
+        <span class="num" style="color:var(--ink)">③</span>
+        <h2>横向对比 · 六家同题作答</h2>
+        <span class="sub">同一组维度摆在一起，分歧才看得清。</span>
+      </div>
+      <p class="intro">先总览，再入局：建议此刻<strong>粗读一遍</strong>拿到全局感，读完下文各区域后再回来精读——那时每一格都会更有内容。下表是<strong>对照用的简化</strong>：每一格都压缩掉了阵营内部的分歧（例如海德格尔拒绝"存在主义"标签、克尔凯郭尔横跨两格）；"分析哲学"一列填的是该领域的<strong>讨论格局</strong>而非单一立场。细节与出处以下文各区域为准。</p>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th style="background:var(--c-nihil)">虚无主义</th>
+              <th style="background:var(--c-exist)">存在主义</th>
+              <th style="background:var(--c-absurd)">荒诞主义</th>
+              <th style="background:var(--c-pess)">悲观 · 反出生</th>
+              <th style="background:var(--c-analytic)">分析哲学</th>
+              <th style="background:var(--c-relig)">宗教式回应</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>客观意义存在吗？</th>
+              <td><b>不存在。</b></td>
+              <td>不存在<b>先天给定</b>的；意义可被创造（其形而上地位有争议）。</td>
+              <td>宇宙不提供；但人的渴求同样真实——两者都不取消。</td>
+              <td>不存在；强版本更进一步：存在的净值为<b>负</b>。</td>
+              <td><b>内部分歧</b>——主观论、客观论、混合论、超自然论各有辩护者。</td>
+              <td><b>存在</b>，奠基于超越者。</td>
+            </tr>
+            <tr>
+              <th>那该怎么活？</th>
+              <td>立场本身<b>不给答案</b>；后果因人而异（接受、冷漠或"什么都行"）。</td>
+              <td>直面自由，<b>选择并承担</b>全部责任；拒绝自欺。</td>
+              <td>不自杀、不跳跃；带着清醒<b>反抗</b>，"活得更多"。</td>
+              <td>叔本华：节欲、审美、同情；贝纳塔尔：至少<b>不再繁衍</b>。</td>
+              <td>依理论而定；Wolf 版：投入<b>客观上值得</b>之事。</td>
+              <td><b>信仰之跃</b>；在超越框架中领受使命与意义。</td>
+            </tr>
+            <tr>
+              <th>对荒诞·虚无的态度</th>
+              <td><b>接受</b>为事实。</td>
+              <td><b>越过</b>——以创造回应。</td>
+              <td><b>保持</b>——不否认渴求，也不假装消解。</td>
+              <td><b>加深</b>——苦是底色而非插曲。</td>
+              <td><b>拆解</b>——先问"荒诞"究竟指什么（Nagel：反讽即可）。</td>
+              <td><b>消解</b>——以信仰重建地基。</td>
+            </tr>
+            <tr>
+              <th>意义的来源</th>
+              <td>无。</td>
+              <td>个体的自由选择与筹划。</td>
+              <td>反抗行动<b>本身</b>，而非某个终点。</td>
+              <td>无；至多是止痛与减损。</td>
+              <td>依理论；混合论 ＝ 主观吸引 × 客观值得。</td>
+              <td>神／超越者。</td>
+            </tr>
+            <tr>
+              <th>方法与文风</th>
+              <td>命题式主张，常寄居于文学（《父与子》）。</td>
+              <td>现象学 ＋ 文学（小说、戏剧）。</td>
+              <td>哲学随笔 ＋ 小说。</td>
+              <td>体系形而上学（叔）→ 分析式论证（贝）。</td>
+              <td>概念分析、思想实验、反例。</td>
+              <td>化名与诗性写作（克）；临床叙事（弗）。</td>
+            </tr>
+            <tr>
+              <th>代表</th>
+              <td>立场而非学派；文学原型巴扎罗夫。</td>
+              <td>海德格尔 · 萨特 · 波伏娃（克尔凯郭尔为先驱）。</td>
+              <td>加缪。</td>
+              <td>叔本华 · 贝纳塔尔。</td>
+              <td>Nagel · Williams · Wolf · Metz。</td>
+              <td>克尔凯郭尔 · 弗兰克尔 · 蒂利希。</td>
+            </tr>
+            <tr>
+              <th>最常被打的软肋</th>
+              <td>强版本疑似<b>自我反驳</b>："没有真理"亦是真理主张。</td>
+              <td>"自创意义"两难：要么任意，要么偷偷预设客观价值。</td>
+              <td>Nagel：英雄式反抗是<b>反应过度</b>，反讽足矣。</td>
+              <td>"不存在者"的利益能否被这样比较，备受质疑。</td>
+              <td>被批书斋化，绕开了活生生的生存体验。</td>
+              <td>被加缪称为"<b>哲学自杀</b>"；跃过论证即放弃说理。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-hint">窄屏可左右滑动查看。也值得<b>横着读一行</b>：只看"态度"一行——接受／越过／保持／加深／拆解／消解——六个动词就是六家的最短摘要。</p>
+    </section>
+
+    <!-- ④ RESPONSES -->
+    <div class="sec-head" style="border-color:var(--c-root)">
+      <span class="num">④</span>
+      <h2>各家回应</h2>
+      <span class="sub">对同一个问题，六种不同的答案。</span>
+    </div>
+
+    <!-- 虚无 -->
+    <section id="nihil" class="region reveal" style="--c:var(--c-nihil)">
+      <div class="top">
+        <div class="rlabel">Nihilism · 起点</div>
+        <h3>虚无主义 <em>／ 不是一种情绪，是一组命题</em></h3>
+        <p class="stance">不存在客观的意义或价值。它是<strong>被其他各家回应的"起点"</strong>，本身并非某一个人的学说。</p>
+      </div>
+      <div class="body">
+        <div class="block">
+          <span class="lab">四种类型 · 别混</span>
+          <ul class="plist">
+            <li><b>形而上学虚无主义</b>——（严格版本）主张根本没有对象存在，或没有客观的实在结构。</li>
+            <li><b>认识论虚无主义</b>——我们无法获得任何知识或真理。</li>
+            <li><b>道德（价值）虚无主义</b>——不存在客观的对错、善恶。</li>
+            <li><b>存在论（宇宙）虚无主义</b>——人生没有客观意义或目的。<span class="unsure">← 与本主题最相关的一种。</span></li>
+          </ul>
+        </div>
+        <div class="example">你努力刷题考上好大学——为了找份好工作——为了买房成家——为了让孩子也能考上好大学……每一环的意义都寄托在<b>下一环</b>上，这条链却没有一个能自我奠基的终点。再把镜头拉到宇宙尺度：太阳终将吞没地球，一切痕迹归零。存在论虚无主义者据此主张：没有任何一环具有客观的重要性。注意这是一个<b>论证性的主张</b>（意义之链无处锚定），不是一种"丧"的情绪——而 Nagel 后来正是攻击这一步：从"一百万年后无所谓"推不出"现在无所谓"。<span class="src">论证类型：意义链条的无穷回退 ＋ 宇宙尺度论证；针锋相对的反驳见 Nagel《The Absurd》。</span></div>
+        <div class="block">
+          <span class="lab">常被追问的反驳</span>
+          <p class="texts">某些强版本是否<b>自我反驳</b>：宣称"没有真理"本身，是不是也在做一个真理主张？这是评估虚无主义时绕不开的一问。</p>
+        </div>
+        <div class="note">文学原型：屠格涅夫《父与子》里的巴扎罗夫是经典的"虚无主义者"形象，"nihilism"一词也因这部小说而流行。</div>
+        <div class="block">
+          <span class="lab">推荐阅读 · 建议顺序</span>
+          <ol class="readlist">
+            <li><b>SEP／IEP「Nihilism」条目</b><span class="tag">英文 · 权威参考</span><span class="why">先拿稳四种类型的区分，再谈别的。</span></li>
+            <li><b>屠格涅夫《父与子》</b><span class="tag">文学 · 有中译</span><span class="why">看这个立场活在一个人（巴扎罗夫）身上是什么样。</span></li>
+            <li><b>尼采《快乐的科学》§125 ＋《论道德的谱系》</b><span class="tag">原著 · 有中译</span><span class="why">虚无主义作为"诊断"：它从哪来、为何危险。</span></li>
+            <li><b>Nolen Gertz《Nihilism》(MIT Press, 2019)</b><span class="tag">英文 · 学术普及</span><span class="tag">中译情况未核实</span><span class="why">当代的系统梳理，收尾用。</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 存在主义 -->
+    <section id="exist" class="region reveal" style="--c:var(--c-exist)">
+      <div class="top">
+        <div class="rlabel">Existentialism · 直面并越过虚无</div>
+        <h3>存在主义 <em>／ 存在先于本质</em></h3>
+        <p class="stance">人先存在，再通过<strong>选择与承担</strong>来定义自己、创造意义。它直面虚无，并试图越过它。</p>
+      </div>
+      <div class="body">
+        <div class="block">
+          <span class="lab">核心概念</span>
+          <div class="chips">
+            <span class="chip">存在先于本质</span><span class="chip">激进自由</span><span class="chip">"被判处自由"</span>
+            <span class="chip">责任</span><span class="chip">自欺 / 坏信仰</span><span class="chip">焦虑</span>
+            <span class="chip">本真 vs 非本真</span>
+          </div>
+        </div>
+        <div class="example">二战期间，一个学生来问萨特：哥哥已战死，母亲只剩他一个依靠——该留下照顾母亲，还是投奔自由法国军队？基督教伦理与康德伦理都给不出唯一解；甚至"找谁请教"这个动作本身已经是选择（你选谁，就已预示了想听什么）。萨特的回答："你是自由的，去选择吧——也就是说，去创造。"没有先定的本质替你决定，<b>你的选择定义了你</b>，而你必须承担它的全部重量。另一个经典形象是"咖啡馆侍应生"：动作精确得像在<b>扮演</b>"侍应生"这个角色——这就是"自欺"：用一个固定身份逃避自己的自由。<span class="src">出处：学生一例见《存在主义是一种人道主义》；侍应生一例见《存在与虚无》。</span></div>
+        <div class="block">
+          <span class="lab">关键人物</span>
+          <ul class="plist">
+            <li><b>海德格尔（1889–1976）</b>——此在（Dasein）、被抛（Geworfenheit）、向死存在、本真 vs "常人"（das Man）、焦虑揭示存在。文本《存在与时间》(1927)。
+              <div class="note">① 海德格尔本人<b>拒绝</b>"存在主义者"标签（《关于人道主义的书信》回应萨特）。<br>② 其纳粹关联是真实且需中立面对的传记问题。<br>③ <span class="unsure">中译通行本为陈嘉映、王庆节译（三联）——此点我较确定；术语译名本身即是一种解释，读时留意。</span></div>
+            </li>
+            <li><b>萨特（1905–1980）</b>——把存在主义系统化并<b>接受</b>该标签。激进自由、自欺、他人的凝视（"他人即地狱"）。入门读演讲《存在主义是一种人道主义》；进阶《存在与虚无》(1943，很难)；文学《恶心》《禁闭》。</li>
+            <li><b>波伏娃（1908–1986）</b>——独立且重要的哲学家（长期被低估为"萨特的伴侣"）。《模糊性的道德》是存在主义伦理学里最清晰的一本，正面回应"自由如何不流于任意"；《第二性》把存在主义用于性别，"女人不是天生的，而是形成的"。</li>
+          </ul>
+        </div>
+        <div class="pitfall"><span class="lab">常见误读 · </span>存在主义 ≠ "想干嘛干嘛、及时行乐"。它的内核是<b>沉重的责任</b>——你为一切选择负责——比多数道德学说更重，不是更轻松。</div>
+        <div class="block">
+          <span class="lab">推荐阅读 · 建议顺序</span>
+          <ol class="readlist">
+            <li><b>Sarah Bakewell《存在主义咖啡馆》</b><span class="tag">叙事导读 · 有中译</span><span class="why">用人物与历史把整个阵营串起来，最好的"第一本"。</span></li>
+            <li><b>萨特《存在主义是一种人道主义》</b><span class="tag">原著演讲 · 短 · 有中译</span><span class="why">最易进入的第一手文本；上面"学生的选择"即出自此篇。</span></li>
+            <li><b>波伏娃《模糊性的道德》</b><span class="tag">原著 · 有中译</span><span class="why">存在主义伦理学最清晰的一本：自由为何不等于任意。</span></li>
+            <li><b>一本可靠的海德格尔导读</b>（如陈嘉映《海德格尔哲学概论》）<span class="tag">中文学术导读</span><span class="why">啃原著前必备，直接上《存在与时间》多半会误读。</span></li>
+            <li><b>海德格尔《存在与时间》选读</b><span class="tag">原著 · 难</span><span class="why">选读"在世界之中存在""向死存在"等关键节，不必通读。</span></li>
+            <li><b>萨特《存在与虚无》选读</b><span class="tag">原著 · 难</span><span class="why">"自欺"一章值得单独读；放最后。</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 荒诞 -->
+    <section id="absurd" class="region reveal" style="--c:var(--c-absurd)">
+      <div class="top">
+        <div class="rlabel">Absurdism · 不消解，以反抗回应</div>
+        <h3>荒诞主义 <em>／ 渴求与沉默之间的裂缝</em></h3>
+        <p class="stance">人对意义的渴求，与世界的沉默之间，有一道无法弥合的裂缝——这裂缝就是<strong>"荒诞"</strong>。不去消解它，而是以"反抗"回应。</p>
+      </div>
+      <div class="body">
+        <div class="block">
+          <span class="lab">加缪（1913–1960）· 核心</span>
+          <ul class="plist">
+            <li>《西西弗神话》(1942) 开篇：<b>"真正严肃的哲学问题只有一个，就是自杀。"</b></li>
+            <li>"荒诞"是一种<b>关系</b>（渴求 vs 沉默），不是"没意义"或"荒唐可笑"。</li>
+            <li>拒绝两条出路：肉体自杀；以及<b>"哲学自杀"</b>——用信仰之跃或诉诸超越者，去假装消解荒诞。</li>
+            <li>回应：<b>反抗、自由、激情</b>。"必须想象西西弗是幸福的。"</li>
+          </ul>
+        </div>
+        <div class="example">加缪自己给的场景：起床、电车、办公室四小时、吃饭、电车、四小时、吃饭、睡觉——周一周二周三周四周五周六，同一个节奏。直到某一天，"<b>为什么？</b>"突然升起，布景轰然倒塌。注意：这一刻你没有获得任何新信息，世界还是原样；变化在于你对意义的渴求醒了，而世界依旧沉默。所以荒诞不在人身上，也不在世界身上，而在<b>两者之间</b>。西西弗的巨石，只是把这个日常结构放大成了神话——加缪特意说，下山那段路（清醒地走回巨石）才是关键时刻。<span class="src">出处：《西西弗神话》开篇诸章对日常节奏与"布景倒塌"的描写。</span></div>
+        <div class="block">
+          <span class="lab">关键文本</span>
+          <p class="texts">哲学：<b>《西西弗神话》《反抗者》</b>。小说具象化：<b>《局外人》《鼠疫》《堕落》</b>。</p>
+        </div>
+        <div class="block">
+          <span class="lab">内部分歧</span>
+          <p class="texts">《反抗者》(1951) 引发了<b>萨特—加缪决裂</b>（围绕暴力与政治）。读这段公案，最能看清"存在主义阵营"内部的真实张力。</p>
+        </div>
+        <div class="pitfall"><span class="lab">常见误读 · </span>加缪本人<b>拒绝</b>"存在主义 / 虚无主义"两个标签；他反对虚无带来的"什么都行"，走向的是反抗与人的团结。</div>
+        <div class="note">内容提示（非心理干预）：这一支的核心问题字面上就是"人为什么不该自杀"，材料本身直接触及此类议题——按严肃的哲学探究来读即可，这是文本的题中之义。</div>
+        <div class="block">
+          <span class="lab">推荐阅读 · 建议顺序</span>
+          <ol class="readlist">
+            <li><b>《局外人》</b><span class="tag">小说 · 短 · 有中译</span><span class="why">一天可读完；先"感到"荒诞，再谈定义。</span></li>
+            <li><b>《西西弗神话》</b><span class="tag">哲学随笔 · 核心文本</span><span class="why">本主义的正典；开篇论荒诞与自杀、末章"西西弗神话"最重要。</span></li>
+            <li><b>《鼠疫》</b><span class="tag">小说 · 有中译</span><span class="why">从个人的荒诞走向团结与反抗，通往《反抗者》。</span></li>
+            <li><b>《反抗者》＋萨特—加缪论战材料</b><span class="tag">进阶</span><span class="why">看懂阵营内部的真实决裂。</span></li>
+            <li><b>Nagel《The Absurd》(1971)</b><span class="tag">英文论文 · 对照</span><span class="why">分析哲学对加缪的温和反驳；读完正好衔接"分析哲学"一格。</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 悲观 -->
+    <section id="pess" class="region reveal" style="--c:var(--c-pess)">
+      <div class="top">
+        <div class="rlabel">Pessimism / Antinatalism · 最灰暗的结论</div>
+        <h3>悲观主义 · 反出生主义 <em>／ 不如不曾存在？</em></h3>
+        <p class="stance">生命以苦为主导；有人由此推出<strong>"不如不曾存在"</strong>。作为最强的悲观立场，值得认真对待，而非当作猎奇。</p>
+      </div>
+      <div class="body">
+        <div class="block">
+          <span class="lab">谱系</span>
+          <p class="texts">叔本华（意志与苦）&nbsp;→&nbsp;当代 <b>David Benatar</b>。</p>
+        </div>
+        <div class="block">
+          <span class="lab">贝纳塔尔的"不对称论证"</span>
+          <p class="texts">痛苦的存在是坏的、其缺席是好的；快乐的存在是好的、但对一个不存在的人而言其缺席并不坏——由此推出"从不出生"在这笔账上总不吃亏。<span class="unsure">这是他的论证结构，学界有大量反驳，<b>并非共识</b>。</span></p>
+          <p class="texts" style="margin-top:8px">关键文本：《Better Never to Have Been》(2006)；《The Human Predicament》(2017) 更直接谈意义与悲观。</p>
+        </div>
+        <div class="example">叔本华的"钟摆"：你渴望一次晋升或一部新手机，求而不得是痛苦；到手后满足感几天就蒸发，无聊袭来，新的欲望接棒——人生在<b>痛苦与无聊之间摆动</b>，满足只是两者之间短暂的过渡。贝纳塔尔把账算到出生本身：设想一对夫妇决定不生育——那个"从未存在的孩子"不会因错过快乐而受损（根本没有主体在受损），但任何被生下来的孩子都<b>必定</b>经历痛苦。按这笔不对称的账，"从不存在"永远不吃亏。提醒：这是他的论证而非共识，主要反驳集中在"不存在者"能否进入这种利益比较。<span class="src">出处：叔本华《作为意志和表象的世界》；Benatar《Better Never to Have Been》。</span></div>
+        <div class="block">
+          <span class="lab">推荐阅读 · 建议顺序</span>
+          <ol class="readlist">
+            <li><b>牛津通识读本《叔本华》</b><span class="tag">导读 · 有中译</span><span class="why">半天读完，先搭好框架。</span></li>
+            <li><b>叔本华《人生的智慧》等《附录与补遗》选篇</b><span class="tag">原著 · 较易 · 有中译</span><span class="why">比主著友好得多的入口。</span></li>
+            <li><b>《作为意志和表象的世界》第四篇选读</b><span class="tag">原著 · 难</span><span class="why">论意志与生命之苦的核心部分。</span></li>
+            <li><b>Benatar《Better Never to Have Been》(2006)</b><span class="tag">英文 · 学术</span><span class="tag">据我所知无中译 · 未核实</span><span class="why">不对称论证的原典。</span></li>
+            <li><b>Benatar《The Human Predicament》(2017)</b><span class="tag">英文</span><span class="why">更直接处理"意义"问题。</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分析 -->
+    <section id="analytic" class="region reveal" style="--c:var(--c-analytic)">
+      <div class="top">
+        <div class="rlabel">Analytic philosophy ·「专业」关键层</div>
+        <h3>分析哲学的意义研究 <em>／ 不站队，拆概念</em></h3>
+        <p class="stance">不站队某个"主义"，而是把<strong>"意义"这个概念本身</strong>拆开来严格分析。中文哲普几乎跳过这层——它正是"专业"与"文青"的分水岭。</p>
+      </div>
+      <div class="body">
+        <div class="example">Susan Wolf 的两个对照案例：A 终日独自玩数独、抽大麻，主观上投入且快乐——多数人直觉这不算"有意义的人生"；B 出于纯粹义务做慈善，事情客观上很有价值，但他全程麻木厌倦——直觉上也缺了点什么。结论：意义 ＝ <b>主观投入 × 客观值得</b>，缺一不可。这就是分析哲学的典型打法：不宣讲人生态度，而是用反例把概念的必要条件逼出来。Nozick 的"体验机"同理：一台机器能给你任何完美体验，你会永久接入吗？多数人的犹豫说明——我们要的不只是"感觉上有意义"。<span class="src">出处：Wolf《Meaning in Life and Why It Matters》；Nozick《无政府、国家和乌托邦》。</span></div>
+        <div class="block">
+          <span class="lab">关键人物 · 贡献</span>
+          <ul class="plist">
+            <li><b>Thomas Nagel（1937– ）</b>——论文《The Absurd》(1971)：荒诞来自"认真投入"与"能抽身旁观自己"这两种能力的碰撞；回应是<b>反讽</b>，而非绝望或英雄式反抗（暗含对加缪的温和反驳）。入门可读小书《你的第一本哲学书》。</li>
+            <li><b>Bernard Williams（1929–2003）</b>——《The Makropulos Case》：不朽反而带来无聊/无意义，反过来追问意义是否<b>需要有限性</b>。</li>
+            <li><b>Susan Wolf（1942– ）</b>——《Meaning in Life and Why It Matters》(2010)：意义 = "<b>主观吸引</b>"遇上"<b>客观值得</b>"（active engagement in projects of worth）；意义既非幸福、亦非道德。</li>
+            <li><b>Thaddeus Metz</b>——《Meaning in Life: An Analytic Study》(2013)：分析传统最系统的专著，提出 超自然主义／自然主义（主观 vs 客观）／非自然主义 的分类框架。<span class="unsure">（他也是 SEP「生命的意义」条目作者——此点我较确定。）</span></li>
+            <li><b>Robert Nozick（1938–2002）</b>——"体验机"思想实验：若一台机器能让你体验任何愉悦，你会永远接入吗？多数人的犹豫，说明我们要的不只是主观感受。</li>
+          </ul>
+        </div>
+        <div class="note"><b>来源类型：</b>这一格的主参考多为英文学术专著与同行评审论文，中文资料明显偏少且质量参差，建议直接读英文原文或英文导读。SEP／IEP 是免费、权威的入口。</div>
+        <div class="block">
+          <span class="lab">推荐阅读 · 建议顺序</span>
+          <ol class="readlist">
+            <li><b>Nagel《你的第一本哲学书》末章"人生的意义"</b><span class="tag">导读 · 有中译</span><span class="why">十几页，最平易的入口。</span></li>
+            <li><b>Nagel《The Absurd》(1971)</b><span class="tag">英文论文</span><span class="why">短而经典；荒诞的"反讽"回应。</span></li>
+            <li><b>Susan Wolf《Meaning in Life and Why It Matters》(2010)</b><span class="tag">英文 · 讲座体专著 · 短</span><span class="why">混合论的正典，不难读。</span></li>
+            <li><b>SEP「The Meaning of Life」条目（Metz 撰）</b><span class="tag">英文 · 免费 · 权威</span><span class="why">整个领域的地图。</span></li>
+            <li><b>Metz《Meaning in Life: An Analytic Study》(2013)</b><span class="tag">英文 · 系统专著</span><span class="why">想做专业综述读这本；放最后。</span></li>
+            <li><b>选读：Williams「The Makropulos Case」；Nozick"体验机"段落</b><span class="tag">英文</span><span class="why">分别对应"不朽与无聊"、"体验能否替代意义"两个专题。</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 宗教 -->
+    <section id="relig" class="region reveal" style="--c:var(--c-relig)">
+      <div class="top">
+        <div class="rlabel">Religious responses · 诉诸超越者</div>
+        <h3>宗教式回应 <em>／ 为意义找一个地基</em></h3>
+        <p class="stance">诉诸<strong>超越者</strong>为意义奠基——这正是加缪要拒绝的那条路，两相对照最能看清分歧。</p>
+      </div>
+      <div class="body">
+        <div class="block">
+          <span class="lab">两条代表路径</span>
+          <ul class="plist">
+            <li><b>克尔凯郭尔 · 信仰之跃</b>——在理性证明用尽之处，以信仰跳向上帝。（加缪把这一步称作"哲学自杀"并拒绝之，可回看 §荒诞主义。）</li>
+            <li><b>弗兰克尔（1905–1997）· 意义疗法（logotherapy）</b>——《活出生命的意义》。
+              <div class="note"><b>定位提示：</b>这是<b>心理学／临床</b>取向，可读性极强、影响巨大，但<b>不是严格的哲学论证</b>；别把它当成哲学结论的依据。<span class="unsure">来源类型：临床／普及。</span></div>
+            </li>
+          </ul>
+        </div>
+        <div class="example">《恐惧与颤栗》的核心场景：上帝命令亚伯拉罕献祭独子以撒。按伦理，这是谋杀；按理性，这荒谬绝伦。克尔凯郭尔的要点是：信仰恰恰始于理性与伦理的<b>尽头</b>——亚伯拉罕"凭借荒谬"而信，这一跃无法被论证，只能被践行。（加缪把这类操作称为"哲学自杀"并拒绝——两边对照，分歧一目了然。）现实的一端：弗兰克尔在集中营观察到，心里有"为什么"的人（有等待自己的人、有未完成的作品）更能撑过"怎么活"——但记住这是<b>临床观察</b>，不是哲学证明。<span class="src">出处：《恐惧与颤栗》；弗兰克尔《活出生命的意义》。</span></div>
+        <div class="note">可延伸：蒂利希（存在主义神学）等，把存在焦虑与信仰放在一起处理。</div>
+        <div class="block">
+          <span class="lab">推荐阅读 · 建议顺序</span>
+          <ol class="readlist">
+            <li><b>弗兰克尔《活出生命的意义》</b><span class="tag">临床／普及 · 有中译</span><span class="why">最易读；记住定位——心理学观察，非哲学论证。</span></li>
+            <li><b>克尔凯郭尔《恐惧与颤栗》</b><span class="tag">原著 · 有中译</span><span class="why">亚伯拉罕与"信仰之跃"的正典。</span></li>
+            <li><b>《致死的疾病》</b><span class="tag">原著 · 较难</span><span class="why">绝望的类型学；自我与信仰的关系。</span></li>
+            <li><b>蒂利希《存在的勇气》</b><span class="tag">神学 · 有中译 · 可选</span><span class="why">存在焦虑与信仰的现代综合。</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ 非西方 -->
+    <section id="nonwest" class="reveal">
+      <div class="sec-head" style="border-color:var(--c-root)">
+        <span class="num">⑤</span>
+        <h2>另一套坐标 · 非西方</h2>
+        <span class="sub">避免把西方经典谱系当成唯一的地图。</span>
+      </div>
+      <p class="intro">这些传统的特别之处在于：它们往往不是去<strong>"回答"</strong>意义问题，而是去<strong>"消解"</strong>它——让追问本身松脱。</p>
+      <div class="fig-grid">
+        <div class="fig" style="--c-root:var(--c-root)">
+          <h3>佛教 · 空与无我</h3>
+          <p>空（śūnyatā）：事物无固定自性。无我（anātman）：并不存在一个固定实体的"自我"。这<strong>直接挑战</strong>存在主义大多默认的"实体性自我"。</p>
+          <div class="kv"><span class="k">代表</span>龙树（Nāgārjuna）· 中观</div>
+        </div>
+        <div class="fig" style="--c-root:var(--c-root)">
+          <h3>道家 · 庄子</h3>
+          <p>逍遥、无为、齐物。倾向于让"意义焦虑"本身<strong>松脱下来</strong>，而不是去建立一个新的意义框架。</p>
+          <div class="kv"><span class="k">附</span>斯多亚（爱比克泰德、马可·奥勒留）区分"能控制/不能控制"，及其当代复兴</div>
+        </div>
+      </div>
+      <div class="pitfall" style="margin-top:16px"><span class="lab">重要克制 · </span>不要把这些统统压成"东方存在主义"。它们是<b>不同的框架、不同的结论</b>；声称它们与西方"殊途同归"是一种常见的偷懒。</div>
+      <div class="note" style="margin-top:12px"><b>阅读指引（简）：</b>庄子从《内篇》（尤其《逍遥游》《齐物论》）配一个可靠的今注今译本入手；佛教一侧<b>不要</b>直接啃《中论》——先读一本学术出版社的中观／佛教哲学导论。具体版本我不替你拍板，按页脚三条自查。</div>
+    </section>
+
+    <!-- ⑥ 反常识 -->
+    <section id="myths" class="reveal">
+      <div class="sec-head" style="border-color:var(--c-absurd)">
+        <span class="num" style="color:var(--c-absurd)">⑥</span>
+        <h2>四个反常识 · 防坑</h2>
+        <span class="sub">入门最容易栽的地方，记住就有免疫力。</span>
+      </div>
+      <div class="myths">
+        <div class="myth"><span class="x">✕</span><div class="t"><b>"尼采是虚无主义者"</b><span>恰恰相反——他把虚无诊断为文化危机，并毕生尝试克服它。</span></div></div>
+        <div class="myth"><span class="x">✕</span><div class="t"><b>"加缪是存在主义者 / 虚无主义者"</b><span>他明确拒绝这两个标签，也拒绝信仰之跃这种"哲学自杀"。</span></div></div>
+        <div class="myth"><span class="x">✕</span><div class="t"><b>"存在主义 = 及时行乐、随心所欲"</b><span>正好反了——它的核心是激进的责任，比多数道德学说更沉重。</span></div></div>
+        <div class="myth"><span class="x">✕</span><div class="t"><b>"存在主义阵营铁板一块"</b><span>萨特—加缪因《反抗者》公开决裂；内部有真实且深刻的分歧。</span></div></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <h4>怎么用这份地图 · 来源可信度</h4>
+    <ul class="rank">
+      <li>原著（配权威译本）</li>
+      <li>大学出版社学术专著 · 同行评审论文 · SEP／IEP（免费、权威，仅英文）</li>
+      <li>严肃的通识导读（知名学者写的入门书）</li>
+      <li>哲普视频／公众号／短视频——可作兴趣引子，<b>不作论据来源</b>；这一层被商业化内容污染最严重</li>
+    </ul>
+    <p class="cap">
+      <b>不确定的地方（我没替你拍板）：</b>除海德格尔《存在与时间》陈嘉映·王庆节译本外，其余各家的最佳中译版本我无可靠把握——选购时请自查三条：译者是否为该领域研究者、是否为学术出版社、是否附导读。<br><br>
+      <b>这是"认路的地图"，不是"边界勘定"：</b>为了清晰，图上把连续的光谱切成了离散的格子；真实立场是互相渗透的（例如克尔凯郭尔同时是存在主义先驱与宗教式回应）。哪个立场"对"，需要你读完自己判断——这恰恰是这门学问的要点。
+    </p>
+  </div>
+</footer>
+
+<script>
+  // active TOC via IntersectionObserver
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const map = {};
+  links.forEach(a=>{const id=a.getAttribute('href').slice(1); const el=document.getElementById(id); if(el) map[id]=a;});
+  const secObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const a=map[e.target.id]; if(a) a.classList.add('active');
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px',threshold:0});
+  Object.values(map).forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1)); if(el) secObserver.observe(el);});
+
+  // reveal on scroll
+  const rev = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target);} });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.05});
+  document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
+</script>
+
+</body>
+</html>
